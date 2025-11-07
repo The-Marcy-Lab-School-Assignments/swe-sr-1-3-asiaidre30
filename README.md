@@ -24,4 +24,36 @@ Explain the difference between the methods and explain when you would choose one
 
 ### Response
 
-Add your response here...
+## findIndex() vs indexOf() ##
+**indexOf()** looks for a specific value in an array and returns the first index where the exact value appears. it uses strict equality (===). And you can only search for a value, not logic. And if it doesnt find the value its looking for it return -1. 
+ ```js
+ const nums = [4, 7, 9, 7];
+
+nums.indexOf(7); // (first time 7 appears.)
+nums.indexOf(10); // -1 (not found)
+```
+
+## when I'd use it ##
+- when I already know the exact value im looking for.
+- when I dont need any conditions just a straight value match.
+- sime check: "Does this array contain X"
+
+
+**findIndex()** is more flexible. Instead of searching for a value, it lets you search using a function, most likely you own condition. And it uses callback function, returns the first index where that condition is true. And also returns -1 if nothing mathces.
+
+```js
+const nums = [4, 7, 9, 14];
+
+nums.findIndex(num => num > 10);
+// 3 ( first number greater than 10 is 14 at index 3)
+
+nums.findIndex(num => num % 2 === 0);
+// 0 (first even number is 4.)
+```
+## When I'd use it
+- when i need to search based on a rule. 
+- when the item isnt something simple such as "find the number 7".
+-More complex checks (is it big?,small? or like a certain object property.)
+
+
+
